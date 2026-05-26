@@ -6,7 +6,7 @@ import {
   StyleSheet,
 } from 'react-native';
 
-import {Todo} from '../types/todo';
+import {Todo} from '../types/ToDo';
 
 interface TodoItemProps {
   item: Todo;
@@ -90,3 +90,5 @@ const styles = StyleSheet.create({
 });
 
 export default TodoItem;
+// optimized render item
+// export default React.memo(TodoItem);

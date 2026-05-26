@@ -7,9 +7,9 @@ import {
   SafeAreaView,
 } from 'react-native';
 
-import AddTodo from '../components/AddTodo';
+import AddTodo from '../components/AddToDo';
 import TodoItem from '../components/TodoItem';
-import {Todo} from '../types/todo';
+import {Todo} from '../types/ToDo';
 
 const HomeScreen = () => {
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -50,6 +50,20 @@ const HomeScreen = () => {
     );
   };
 
+  // optimized render item
+//   const renderItem = useCallback(
+//   ({item}: {item: Todo}) => {
+//     return (
+//       <TodoItem
+//         item={item}
+//         onToggle={toggleTodo}
+//         onDelete={deleteTodo}
+//       />
+//     );
+//   },
+//   [toggleTodo, deleteTodo],
+// );
+
    return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.heading}>ToDo App</Text>
@@ -79,6 +93,7 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: '700',
     marginBottom: 20,
+    marginHorizontal: 16,
   },
   emptyText: {
     textAlign: 'center',
@@ -88,3 +103,31 @@ const styles = StyleSheet.create({
 });
 
 export default HomeScreen;
+
+// Scroll View
+// How it works
+// All components render immediately
+// Good for small static content
+// Simple to use
+// Problem with ScrollView
+
+// If your app has:
+
+// 1000 todos
+// 5000 chat messages
+// huge API data
+
+// then ALL items render together.
+
+// That means:
+
+// high memory usage
+// laggy scrolling
+// performance issues
+// When to use ScrollView
+
+// ✅ Small forms
+// ✅ Settings screen
+// ✅ Profile screen
+// ✅ Static content
+

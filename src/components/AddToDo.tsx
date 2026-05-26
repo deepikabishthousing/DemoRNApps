@@ -43,6 +43,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     marginBottom: 20,
+    marginHorizontal: 16,
   },
   input: {
     flex: 1,
